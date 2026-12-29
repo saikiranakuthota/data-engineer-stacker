@@ -7,6 +7,9 @@
 [![Firebase](https://img.shields.io/badge/Realtime%20Sync-Firebase-yellow?style=for-the-badge&logo=firebase)]()
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)]()
 
+![Data Engineer Stacker dashboard: coins, progress and weekly streak](screenshot.png)
+
+
 ---
 
 ## 🚀 What Is This?
