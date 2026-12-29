@@ -15530,7 +15530,7 @@ Style: Warm, precise. Use bullet points. Show short code snippets. Max 200 words
   const apiKey = getAnthropicKey();
   let reply = null;
 
-  // ── Method 1: Try direct Anthropic API with proper headers ──
+  // Call the Anthropic API directly. The key is never sent through a third-party proxy.
   if(apiKey && !reply){
     try{
       const r = await Promise.race([
@@ -15540,7 +15540,7 @@ Style: Warm, precise. Use bullet points. Show short code snippets. Max 200 words
             'Content-Type':'application/json',
             'x-api-key': apiKey,
             'anthropic-version':'2023-06-01',
-            'anthropic-dangerous-allow-browser':'true'
+            'anthropic-dangerous-direct-browser-access':'true'
           },
           body: JSON.stringify({
             model:'claude-haiku-4-5-20251001', max_tokens:500,
@@ -15560,60 +15560,7 @@ Style: Warm, precise. Use bullet points. Show short code snippets. Max 200 words
       } else if(r.status===402){
         reply = '💳 Your Anthropic account has no credits. Add credits at console.anthropic.com/billing';
       }
-    }catch(e){ /* try next method */ }
-  }
-
-  // ── Method 2: Try via corsproxy.io ──
-  if(apiKey && !reply){
-    try{
-      const proxyUrl = 'https://corsproxy.io/?' + encodeURIComponent('https://api.anthropic.com/v1/messages');
-      const r = await Promise.race([
-        fetch(proxyUrl, {
-          method:'POST',
-          headers:{
-            'Content-Type':'application/json',
-            'x-api-key': apiKey,
-            'anthropic-version':'2023-06-01'
-          },
-          body: JSON.stringify({
-            model:'claude-haiku-4-5-20251001', max_tokens:500,
-            system: systemPrompt,
-            messages: cbHistory.slice(-8)
-          })
-        }),
-        new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000))
-      ]);
-      if(r.ok){
-        const d = await r.json();
-        reply = (d.content||[]).map(b=>b.text||'').join('');
-      }
-    }catch(e){ /* try next method */ }
-  }
-
-  // ── Method 3: Try via thingproxy ──
-  if(apiKey && !reply){
-    try{
-      const r = await Promise.race([
-        fetch('https://thingproxy.freeboard.io/fetch/https://api.anthropic.com/v1/messages', {
-          method:'POST',
-          headers:{
-            'Content-Type':'application/json',
-            'x-api-key': apiKey,
-            'anthropic-version':'2023-06-01'
-          },
-          body: JSON.stringify({
-            model:'claude-haiku-4-5-20251001', max_tokens:500,
-            system: systemPrompt,
-            messages: cbHistory.slice(-8)
-          })
-        }),
-        new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000))
-      ]);
-      if(r.ok){
-        const d = await r.json();
-        reply = (d.content||[]).map(b=>b.text||'').join('');
-      }
-    }catch(e){ /* use offline */ }
+    }catch(e){ /* use offline answer */ }
   }
 
   // ── Fallback: Smart offline response ──
