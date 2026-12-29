@@ -80,6 +80,8 @@ To enable real-time multiplayer rooms and live score sync:
 
 ## 🤖 AI Hints Setup (Optional)
 
+> **API key notice:** if you entered an Anthropic API key in this app before Dec 29, 2026, revoke it in your [Anthropic Console](https://console.anthropic.com/) and create a new one. Earlier versions routed keys through third-party proxies.
+
 To enable AI-powered hints during challenges:
 
 1. Get an API key from [console.anthropic.com](https://console.anthropic.com)

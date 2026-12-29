@@ -16145,5 +16145,9 @@ window.addEventListener('DOMContentLoaded', ()=>{
   setTimeout(()=>{ const ni=document.getElementById('playerNameInput'); if(ni) ni.focus(); }, 300);
 });
 </script>
+<div id="keyNotice" role="note" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;max-width:min(340px,calc(100vw - 100px));display:flex;gap:10px;align-items:flex-start;background:#1f2230;color:#e6e9f2;border:1px solid #f5a623;border-radius:10px;padding:10px 12px;font:13px/1.45 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)">
+  <span><b>API key notice:</b> if you entered an Anthropic API key here before Dec 29, 2026, revoke it in your <a href="https://console.anthropic.com/" target="_blank" rel="noopener" style="color:#8ab4ff">Anthropic Console</a> and create a new one. Earlier versions routed keys through third-party proxies.</span>
+  <button type="button" aria-label="Dismiss notice" onclick="this.parentNode.remove()" style="background:none;border:0;color:inherit;font-size:18px;line-height:1;cursor:pointer">&times;</button>
+</div>
 </body>
 </html>
