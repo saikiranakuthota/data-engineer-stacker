@@ -84,16 +84,6 @@ To enable AI-powered hints during challenges:
 
 ---
 
-## 📸 Screenshots
-
-> _Add screenshots here after deploying_
-
-| Login & Profile | Curriculum View | Multiplayer Room |
-|---|---|---|
-| _(screenshot)_ | _(screenshot)_ | _(screenshot)_ |
-
----
-
 ## 🛠️ Tech Stack
 
 - **Vanilla HTML/CSS/JS** — zero frameworks, zero build tools
